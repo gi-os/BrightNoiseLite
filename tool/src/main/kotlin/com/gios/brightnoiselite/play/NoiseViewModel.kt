@@ -26,6 +26,7 @@ import com.thelightphone.sdk.audio.LightAudioPlayerException
 import com.thelightphone.sdk.audio.LightAudioSource
 import com.thelightphone.sdk.audio.LightAudioUsage
 import com.thelightphone.sdk.audio.LightMediaMetadata
+import com.thelightphone.sdk.audio.LightPlayerSpec
 import com.thelightphone.sdk.audio.NO_MEDIA_ITEM
 import java.io.File
 import kotlin.math.roundToInt
@@ -139,7 +140,7 @@ class NoiseViewModel(
     private suspend fun connect(): LightAudioPlayer? {
         repeat(20) {
             try {
-                return audio.newPlayer(LightAudioUsage.Music, LightAudioPlayback.Detached)
+                return audio.newPlayer(LightPlayerSpec(LightAudioUsage.Music, LightAudioPlayback.Detached))
             } catch (e: LightAudioPlayerException) {
                 delay(250)
             }
